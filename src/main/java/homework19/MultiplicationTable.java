@@ -14,14 +14,16 @@ public class MultiplicationTable {
         int end = Math.max(first, second);
 
         //Количество умножаемых значений (строк/столбцов)
-        int count = (end - start) / step + 1;
+        int count = (end - start) / step +1;
         if ((end - start) % step != 0) count++;
 
         //Создание массива значений
         int[] numbers = new int[count];
-        int id = 0;
-        for (int i = start; i <= end; i += step) numbers[id++] = i;
-        if (numbers[id - 1] != end) numbers[id] = end;
+        //int id = 0;
+        //for (int i = start; i <= end; i += step) numbers[id++] = i;
+        //if (numbers[id - 1] != end) numbers[id] = end;
+        for (int i = 0; i < count; i++) numbers[i] = start + i * step;
+        if (numbers[count - 1]>end) numbers[count - 1]=end;
 
         printTable(numbers);
     }
@@ -35,13 +37,13 @@ public class MultiplicationTable {
         int size = nums.length;
         // Максимальное по модулю число (на концах отсортированного массива)
         int maxAbs = Math.max(Math.abs(nums[0]), Math.abs(nums[size - 1]));
-        // Ширина ячейки с запасом под знак минус
-        int maxWidth = getCellWidth(-(maxAbs * maxAbs));
+        // Ширина ячейки с запасом под знак минус и дополнительный отступ
+        int maxWidth = getCellWidth(maxAbs * maxAbs)+2;
 
         // Заголовок
         System.out.printf("%" + maxWidth + "s", " ");
         for (int j = 0; j < size; j++) {
-            System.out.printf(" %" + maxWidth + "d", nums[j]);
+            System.out.printf("%" + maxWidth + "d", nums[j]);
         }
         System.out.println();
 
@@ -49,7 +51,7 @@ public class MultiplicationTable {
         for (int i = 0; i < size; i++) {
             System.out.printf("%" + maxWidth + "d", nums[i]);
             for (int j = 0; j < size; j++) {
-                System.out.printf(" %" + maxWidth + "d", nums[i] * nums[j]);
+                System.out.printf("%" + maxWidth + "d", nums[i] * nums[j]);
             }
             System.out.println();
         }
